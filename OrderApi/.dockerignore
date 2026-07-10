@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+.git/
+.agents/
+.codex/
+.tmpcleanup/
+dbcheck_tmp/
+swagger_tmp.json

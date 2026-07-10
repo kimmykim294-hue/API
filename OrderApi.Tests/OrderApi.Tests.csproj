@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+
+    <Reference Include="OrderApi">
+      <HintPath>..\OrderApi\bin\Release\net9.0\OrderApi.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyOrderApiRuntimeDependencies" AfterTargets="Build">
+    <ItemGroup>
+      <OrderApiRuntimeFiles Include="..\OrderApi\bin\Release\net9.0\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OrderApiRuntimeFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

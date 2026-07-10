@@ -1,0 +1,25 @@
+# Build outputs
+**/bin/
+**/obj/
+**/.buildcheck/
+
+# Local tool scratch projects
+.tmpcleanup/
+.tmpdbprobe/
+dbcheck_tmp/
+TmpDbTool/
+tools/DbProbe/bin/
+tools/DbProbe/obj/
+tools/RetryTms/bin/
+tools/RetryTms/obj/
+tools/TmsWatch/bin/
+tools/TmsWatch/obj/
+
+# IDE settings
+**/.vscode/
+
+# Local logs and archives
+*.log
+*.err.log
+*.tar
+swagger_tmp.json

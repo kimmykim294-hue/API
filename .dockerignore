@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+!OrderApi/bin/Release/
+!OrderApi/bin/Release/net9.0/
+!OrderApi/bin/Release/net9.0/publish/
+!OrderApi/bin/Release/net9.0/publish/**
+.git/
+.agents/
+.codex/
+.tmpcleanup/
+dbcheck_tmp/
+swagger_tmp.json
