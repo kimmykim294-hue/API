@@ -145,6 +145,7 @@ builder.Services.AddHostedService<OrderIntegrationRequestProcessorHostedService>
 builder.Services.AddHostedService<FleetShipmentAutoArriveHostedService>();
 builder.Services.AddHostedService<DashboardEmailHostedService>();
 builder.Services.AddHostedService<SubOrderAutoCancelHostedService>();
+builder.Services.AddHostedService<OrderDeadlineAlertHostedService>();
 builder.Services.AddScoped<IValidator<CreateOrderDto>, CreateOrderDtoValidator>();
 builder.Services.AddScoped<IValidator<CreateReturnOrderDto>, CreateReturnOrderDtoValidator>();
 builder.Services.AddScoped<IValidator<CreateOrderItemByOrderIdDto>, CreateOrderItemByOrderIdDtoValidator>();

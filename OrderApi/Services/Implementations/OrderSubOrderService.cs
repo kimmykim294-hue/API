@@ -213,8 +213,22 @@ public class OrderSubOrderService : IOrderSubOrderService
                     EF.Functions.ILike(item.MaterialDes, pattern)));
         }
 
+        var now = DateTime.UtcNow;
+        var terminalStatuses = new[]
+        {
+            OrderStatusMapper.ToDb(OrderStatus.COMPLETE),
+            OrderStatusMapper.ToDb(OrderStatus.CANCEL),
+            OrderStatusMapper.ToDb(OrderStatus.REJECT)
+        };
+
         query = query
-            .OrderByDescending(x => x.CreatedAt)
+            .OrderByDescending(x =>
+                (x.TimeToUse ?? (x.Order != null ? x.Order.TimeToUse : null) ?? (x.Order != null && x.Order.SummarySnapshot != null ? x.Order.SummarySnapshot.TimeToUse : null)).HasValue &&
+                (x.TimeToUse ?? (x.Order != null ? x.Order.TimeToUse : null) ?? (x.Order != null && x.Order.SummarySnapshot != null ? x.Order.SummarySnapshot.TimeToUse : null)) <= now &&
+                !terminalStatuses.Contains(x.CurrentStatus))
+            .ThenBy(x => !(x.TimeToUse ?? (x.Order != null ? x.Order.TimeToUse : null) ?? (x.Order != null && x.Order.SummarySnapshot != null ? x.Order.SummarySnapshot.TimeToUse : null)).HasValue)
+            .ThenBy(x => x.TimeToUse ?? (x.Order != null ? x.Order.TimeToUse : null) ?? (x.Order != null && x.Order.SummarySnapshot != null ? x.Order.SummarySnapshot.TimeToUse : null))
+            .ThenByDescending(x => x.CreatedAt)
             .ThenByDescending(x => x.Id);
 
         var total = await query.CountAsync();

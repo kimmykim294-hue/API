@@ -420,8 +420,22 @@ public partial class OrderService
             }
         }
 
+        var now = DateTime.UtcNow;
+        var terminalStatuses = new[]
+        {
+            OrderStatusMapper.ToDb(OrderStatus.COMPLETE),
+            OrderStatusMapper.ToDb(OrderStatus.CANCEL),
+            OrderStatusMapper.ToDb(OrderStatus.REJECT)
+        };
+
         query = query
-            .OrderByDescending(o => o.CreatedAt)
+            .OrderByDescending(o =>
+                o.TimeToUse.HasValue &&
+                o.TimeToUse.Value <= now &&
+                !terminalStatuses.Contains(o.CurrentStatus))
+            .ThenBy(o => !o.TimeToUse.HasValue)
+            .ThenBy(o => o.TimeToUse)
+            .ThenByDescending(o => o.CreatedAt)
             .ThenByDescending(o => o.OrderId);
 
         var total = precomputedTotal ?? await query.CountAsync();
